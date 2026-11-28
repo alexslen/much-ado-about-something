@@ -1,0 +1,525 @@
+\documentclass[11pt]{article}
+
+% ---------- packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\bibpunct{(}{)}{;}{a}{}{,}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\onehalfspacing
+
+\newcommand{\fig}[1]{\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{#1}}
+\newcommand{\figtall}[1]{\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{#1}}
+\newcommand{\source}{Source: Author's calculations from \citet{linkup2025}.}
+
+\title{Much Ado About Something: An Inquiry into the New Grad Labor Market}
+\author{Alex Slen\thanks{This research received no external funding. The job-postings data were accessed under a Dewey Data license. The author has no financial relationships or other potential conflicts of interest to disclose. All errors are my own.}\\University of Pennsylvania}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The deterioration of the early-career labor market is neither universal nor evenly distributed. Using 177 million US job postings from 2017 to 2026, I show that while explicit new-graduate hiring has remained relatively resilient, generic entry-level and junior hiring has declined more sharply. Within the occupations most exposed to artificial intelligence the divergence is especially apparent: postings that explicitly recruit new graduates have returned to their November 2022 level, while entry-level and junior postings in the same occupations have fallen by roughly half. Employers continue to pay a premium for highly selected new graduates, and in computer and mathematical occupations pay for the broader early-career workforce has fallen sharply. Much of the relative decline of AI-exposed early-career postings, however, predates the release of ChatGPT. The result is an increasingly bifurcated labor market in which access to the first job may matter more than ever.
+
+\medskip
+\noindent\textbf{Keywords:} early-career labor markets, job postings, artificial intelligence, new graduates\\
+\textbf{JEL:} J23, J24, J31, O33
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+Much ink has been spilt on the entry-level market, and globally the data looks grim.
+
+Global youth unemployment rose to 12.4 percent in 2025, affecting roughly 67 million people aged 15 to 24, and in North America it rose from 8.3 percent in 2023 to 9.8 percent in 2025 \citep{ilo2026}. In China, one estimate suggests youth unemployment may have been as high as 46.5 percent, more than double the official rate (although that figure counts young people who are discouraged workers and is not comparable to the official series, which stuck around 20 percent) \citep{caixin2023}. In Italy and Spain, half of all individuals aged 25 to 34 still live with their parents, and in Spain that share has risen since 2023 \citep{eurostat2026}; comparatively, in the United States the figure is about one in six \citep{censusad1}.
+
+In the United States, the picture is more puzzling. The youth unemployment rate (ages 16 to 24) remains far below its non-COVID peak of 19.5 percent in April 2010 \citep{bls2026}. Yet since the pandemic, recent college graduates have been unemployed at a higher rate than the workforce as a whole, and 42.5 percent are underemployed \citep{nyfed2026}.
+
+Why, then, do new grads seem to be struggling so much?
+
+This paper argues that the answer in part lies in the disruption of the labor force.
+
+Using 177 million US job postings from 2017 to 2026, I seek to make sense of what is happening to entry level. From these there appear to be a few trends. First, aggregate graduate hiring tracks the broader market: the 2022 to 2025 decline in graduate postings is largely the end of a hiring boom that peaked just after COVID rather than a collapse specific to graduates or caused entirely by AI (Section~\ref{sec:aggregate}). Second, the composition of graduate hiring has shifted, away from trainee programs and computer occupations and toward healthcare (which tracks the general makeup of the US economy at large) (Section~\ref{sec:composition}). Third, early-career hiring has bifurcated: postings that explicitly recruit new graduates have held up, while generic entry-level and junior postings have fallen sharply, especially in AI-exposed occupations (Section~\ref{sec:bifurcation}). Fourth, the returns to early-career human capital have diverged most visibly in computer and mathematical occupations, although much of the relative decline of AI-exposed occupations predates ChatGPT (Section~\ref{sec:ai}).
+
+The computer and mathematical occupations, perhaps the most important harbinger of what is to come from AI, given their accelerated exposure to AI and their overweight emphasis in graduate education, suggest that the first job matters now perhaps more than ever.
+
+A graduate who enters through a structured new-grad pipeline faces a market not much worse than before; one who misses it faces a narrower general entry door, in a labor market where hiring is slow. The so-called low-hire, low-fire phenomenon continues, with August 2026 hiring in the 43rd percentile of months since 2000 and job security (low separations) close to the 90th \citep{macaluso2026}. Low hiring coupled with low firing limits mobility to firms with explicit entry-level programs, favoring elite new grads.
+
+Demography sharpens this. The supply of new entrants has not shrunk: graduating classes have held near two million a year over the period (Table~\ref{tab:counts}), even as postings fell from their 2022 peak. When incumbents rarely leave, fewer positions open at the bottom, and new entrants, who have no job to lose, depend almost entirely on job finding. Movements in job-finding and job-loss rates are what drive the participation cycle, and they weigh most on the groups whose unemployment rises most \citep{hobijn2021}. A labor market with large graduating cohorts and little turnover is one in which the door into the first job does much of the sorting, and perhaps matters more now than ever before.
+
+% =====================================================================
+\section{Related literature}
+
+\paragraph{Entering the labor market in a downturn.} A large literature shows rather clearly that the conditions in which entry-level workers enter the labor market have vast and long-lasting consequences. \citet{kahn2010} finds that college graduates who entered during the early-1980s recession earned substantially less for more than a decade. \citet{oreopoulos2012} document large initial earnings losses for Canadian graduates entering in a recession, which fade over roughly ten years and are driven partly by placement in lower-paying firms, and \citet{schwandt2019} find persistent effects on earnings and other outcomes for unlucky cohorts in large US data. Underemployment at entry is similarly persistent: \citet{abel2016} show that many recent graduates begin in jobs that do not require a degree, and \citet{bgi2024} find that 52 percent of graduates are underemployed shortly after graduation and 45 percent remain so a decade later. If access to the first job is becoming more concentrated, these results suggest the costs of missing it will be long-lived. If AI acceleration is to worsen, as many people deeply connected to the industry fear,\footnote{See the nearly one hundred articles from various AI leaders on the subject, since even before the release of ChatGPT; for example, \citet{altman2021} and the warning by Anthropic's chief executive, Dario Amodei, that AI could eliminate half of entry-level white-collar jobs \citep{vandehei2025}.} the effects on entry-level work are likely to compound and worsen for decades.
+
+\paragraph{Recent explanations for weak early-career outcomes.} Two explanations dominate the current debate. The first is remote work: \citet{emanuel2026} estimate that remote work can explain 64 percent of the recent increase in unemployment among young college graduates, arguing that distributed teams make it harder to train and mentor new hires. The second is generative AI. Using payroll data, \citet{brynjolfsson2025canaries} find that since the widespread adoption of generative AI, workers aged 22 to 25 in the most AI-exposed occupations experienced a relative employment decline of roughly 13 to 16 percent, depending on the version of the paper, while employment for experienced workers in the same occupations remained stable, and that adjustment has occurred through employment rather than compensation. Using r\'esum\'e and posting data covering about 62 million workers at 285,000 firms, \citet{hosseini2025} find that junior employment falls in firms that adopt generative AI, which they describe as seniority-biased technological change. Other work finds little aggregate effect: \citet{gimbel2025} find no discernible disruption to the broader US labor market in the 33 months after ChatGPT's release, and \citet{humlum2025}, linking adoption surveys to Danish administrative records, estimate precise null effects of AI chatbots on earnings and hours. Postings data have long been used to study these questions: \citet{hershbein2018} show that the Great Recession accelerated the upskilling of job requirements, \citet{deming2018} document wide differences in skill requirements across firms and labor markets, and \citet{acemoglu2022} find that establishments exposed to AI cut hiring in non-AI positions, although the aggregate effect was too small to detect. This paper contributes evidence from postings, which reflect employer demand directly and allow new-graduate and generic entry-level hiring to be separated.
+
+\paragraph{Technology, tasks and human capital.} The task-based framework of \citet{autor2003} and \citet{acemoglu2011} predicts that technology substitutes for some tasks and complements others, with effects that differ by occupation and skill. Exposure measures built on this logic include the routine-automation probabilities of \citet{frey2017}, the AI occupational exposure index of \citet{felten2021} and the large-language-model exposure scores of \citet{eloundou2023}, which are used below. Experimental evidence suggests generative AI raises productivity most for less experienced workers \citep{noy2023,brynjolfsson2025work}, which could either raise or lower the demand for juniors. Finally, a literature emphasizes the rising value of social and foundational skills \citep{deming2017,hosseinioun2025}, consistent with the skill demands documented in Section~\ref{sec:ai}.
+
+% =====================================================================
+\section{Data and methodology}
+
+\subsection{Postings data}
+
+The source is the Dewey Data job-postings dataset \citep{linkup2025}, monthly files from August 2007 to October 2026, restricted here to US postings from January 2017 to September 2026: 177,151,894 postings over 117 months. The unit is a posting, and thus is not necessarily an opening and not a hire. Openings per posting are not observed, and one posting may represent many hires or none.
+
+\subsection{Classification}
+
+Postings are classified into three categories by title:
+\begin{itemize}
+\item \textbf{Category 1 (explicit graduate).} Titles that name graduates: new grad, recent graduate, graduate nurse, new college grad, including the whole-token plural grads, etc. Cat 1 includes vocational graduates (nursing, CDL-A driving school), not only university graduates.
+\item \textbf{Category 2 (structured early-career).} Titles naming a structured program: trainee, rotational program, development program, residency, fellowship program.
+\item \textbf{Category 3 (ambiguous entry-level).} Titles that suggest entry level without naming graduates or a program: junior, entry level, associate in qualifying contexts.
+\end{itemize}
+
+Each matched posting is assigned a confidence level (high, medium or low). Cat 1 High, the strict explicit-graduate measure used throughout, contains 266,780 postings, 99.4 percent of Cat 1: Cat 1 is almost entirely high-confidence by construction, while Cat 2 is mostly low-confidence trainee titles. The panel (v1.2) counts are Cat 1 268,366; Cat 2 986,432; Cat 1+2 1,254,798 (0.71 percent of all postings); Cat 3 703,992; and internships 1,921,503 (Table~\ref{tab:counts}). Confidence totals across Cat 1 to 3 are high 266,780, medium 300,033 and low 1,391,977. I also use a broader new-grad tier, postings that require a bachelor's degree and no experience. Internships are excluded; their rising prevalence, increasing more than twofold since the 1990s \citep{shandra2022}, is a natural extension, as it is one of the most common pathways to full-time new-graduate employment. Occupations are matched to six-digit SOC codes, and AI exposure is measured with the GPT-4 exposure scores of \citet{eloundou2023}.\footnote{It is also worthwhile to note how much has changed in the AI ecosystem since GPT-4. However, much of the general premise is the same: while perhaps one was not expecting AI to take on problems such as the Navier--Stokes equations or the Riemann hypothesis then, the general work that AI can do, or is theorized to do, remains relatively similar. Also, given the time lag for industry to adopt novel technology, GPT-4 scores, while slightly outdated, prove helpful to understanding potential AI disruption.}
+
+\begin{table}[htbp]
+\centering
+\caption{Title-identified graduate and early-career postings by year (v1.2)}
+\label{tab:counts}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Year & Cat 1 & Cat 2 & Cat 1+2 & Cat 1 High & All postings & Cat 1+2 per 100 grads \\
+\midrule
+2017 & 13,665 & 93,203 & 106,868 & 13,369 & 14,369,506 & 5.46 \\
+2019 & 18,272 & 105,679 & 123,951 & 18,039 & 15,962,561 & 6.16 \\
+2022 & 39,488 & 112,536 & 152,024 & 39,253 & 22,869,483 & 7.55 \\
+2023 & 46,348 & 117,410 & 163,758 & 46,282 & 20,814,327 & 8.33 \\
+2024 & 30,988 & 122,260 & 153,248 & 30,950 & 18,952,586 & 7.84 \\
+2025 & 30,628 & 113,726 & 144,354 & 30,588 & 17,701,659 & 7.38 \\
+2026 Jan--Sep & 28,343 & 66,741 & 95,084 & 28,305 & 15,450,354 & --- \\
+2026 ann. & 37,791 & 88,988 & 126,779 & 37,740 & 20,600,472 & 6.48 \\
+\midrule
+Total & 268,366 & 986,432 & 1,254,798 & 266,780 & 177,151,894 & --- \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{\linewidth}\footnotesize
+Notes: 2026 is January to September, with an annualized row. Per-100-graduate figures use the IPEDS count of graduates \citep{ipeds}. \source
+\end{minipage}
+\end{table}
+
+\subsection{Limitations}
+
+Granted, there are some limitations that come from this data set when trying to understand the entry-level and new grad labor market.
+\begin{itemize}
+\item \textbf{Postings are not hires.} The number of postings is not always indicative of hiring availability. Some companies offer postings as much-maligned ghost r\'esum\'e drops \citep{crs2025,hulatt2026}, some may post and continue to repost, and some may post and ultimately decide not to hire.
+\item \textbf{Bulk posters.} A few employers dominate some categories. CVS accounts for 8 percent of graduate-labeled listings, and one employer posted 7,908 graduate truck-driver listings in July 2023. Results are shown excluding CVS where noted. However, these results are themselves useful; the high prevalence of CVS listings tracks the problems faced by the pharmacy industry, such as high turnover.
+\item \textbf{Job posting titles are not occupations.} Explicit new-grad titles are dominated by nursing and pharmacy, while entry-level and junior titles are dominated by retail and service roles such as front-end workers, groomers and lube technicians (Figure~\ref{fig:titles}). Many graduate ads are for manager trainees at retail chains, some of which now require degrees.
+\item \textbf{Posted pay.} Pay coverage rose sharply over the period (Table~\ref{tab:pay}), in part because several states and cities began requiring pay ranges in postings, so changes in posted pay partly reflect which employers disclose \citep{batra2023}.
+\item \textbf{Seasonality.} Explicit new-grad labeling follows the hiring cycle based on graduation, peaking in the autumn recruiting season around September and October (Figure~\ref{fig:wording}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\fig{fig02.png}
+\caption{Most common titles, explicit new-grad (strict) and entry-level and junior listings, 2017 to 2026. \source}
+\label{fig:titles}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fig{fig03.png}
+\caption{Explicit new-grad wording in postings, monthly index, 2022 average $=100$. The blue line is all other occupations and the orange line is computer and mathematical occupations. Dotted lines mark (1) March 2022, the start of the Federal Reserve's hiking cycle; (2) November 2022, the launch of ChatGPT; and (3) March 2023, the release of GPT-4. \source}
+\label{fig:wording}
+\end{figure}
+
+% =====================================================================
+\section{The aggregate market}
+\label{sec:aggregate}
+
+Overall, entry-level job postings track the larger market (Figure~\ref{fig:market}). The new-grad tier's share of all postings stays between 14.3 and 19.3 percent over the period (mean 16.75 percent, standard deviation 1.0 percentage point), and its log correlation with all postings is 0.96.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig04.png}
+\caption{US job postings and new-grad-tier postings per month, January 2017 to September 2026. The new-grad tier is postings requiring a bachelor's degree and no experience; the dashed line excludes registered nurses. \source}
+\label{fig:market}
+\end{figure}
+
+From 2022 to 2025, all postings fell 22.6 percent, ex-CVS Cat 1+2 postings 21.3 percent, Cat 1 High 22.1 percent and the narrow measure 28.7 percent. A shift-share decomposition attributes most of the ex-bulk decline to market-wide volume rather than occupation mix: excluding the protective-service and transportation groups where bulk posters concentrate, Cat 1+2 postings fell 21.7 percent, of which market-wide volume accounts for 13.3 percentage points, occupation mix for 0.5 and changes within occupations for 8.0 (components are rounded and so sum to 21.8).
+
+The share of new grads overall is relatively healthy compared to the broader market, as the whole labor market has shrunk. That market was, however, shrinking from an unusual peak. All postings rose from 16.0 million in 2019 to 22.9 million in 2022 before falling to 17.7 million in 2025, and they are on pace for 20.6 million in 2026. Graduate and early-career postings per 100 graduates rose from 6.16 in 2019 to 8.33 in 2023 and stand at 6.48 in 2026, still above their 2019 level (Table~\ref{tab:counts}). Measured against 2019 rather than 2022, the aggregate market looks normal.
+
+% =====================================================================
+\section{The changing composition of graduate hiring}
+\label{sec:composition}
+
+\subsection{Trainee programs}
+
+Trainee listings excluding CVS rose from 85,000 in 2017 to a peak of 112,000 in 2022 and have fallen since, to 89,000 in 2025 and 67,000 in the first nine months of 2026 (Figure~\ref{fig:trainee}). As a share of graduate and early-career listings excluding CVS, trainee titles have declined steadily, from 86 percent in 2017 to 71 percent in 2026 (Figure~\ref{fig:traineeshare}). Since 2023, approximately 39 percent of trainee-titled jobs that state an education requirement have required at least a bachelor's degree. Historically, trainee jobs offered young people the opportunity to develop key skills in the labor market without needing a college degree. However, the relative decline of trainee listings and the sizable number of trainee postings that require college degrees suggest a tightening of entry-level work toward explicit new grad hiring programs \citep[on degree requirements in hiring, see][]{fuller2017,modestino2020}.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig05.png}
+\caption{Trainee (Cat 2) listings per year, excluding CVS, thousands. *2026 is January to September. \source}
+\label{fig:trainee}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fig{fig06.png}
+\caption{Share of graduate and early-career listings that are trainee (Cat 2) titles. *2026 is January to September. \source}
+\label{fig:traineeshare}
+\end{figure}
+
+\subsection{Occupations}
+
+Excluding CVS, explicit-graduate listings have grown as a share of graduate and early-career listings, from 14 percent in 2017 to 29 percent in 2026 (Figure~\ref{fig:occ}a). The growth is concentrated in healthcare: nurses and pharmacists accounted for 56 percent of occupation-matched explicit-graduate listings in 2017 and 63 percent in 2025, while the share in computer and math fell from 10 to 6 percent and the shares in education, business and finance, and management also fell (Figure~\ref{fig:occ}b). The traditional white-collar graduate job is a shrinking part of explicitly graduate hiring. The growth of explicit graduate listings may also reflect rising college attainment \citep{census2025} and changing labeling practices.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig07.png}
+\caption{Explicit-graduate (Cat 1) listings as a share of graduate and early-career listings (a) and by occupation, 2017 and 2025 (b). Panel (a) removes CVS and the July 2023 truck-driver flood (7,908 listings). Panel (b) shows shares of listings matched to an occupation (about 80 percent in both years). *2026 is January to September. \source}
+\label{fig:occ}
+\end{figure}
+
+\subsection{Degree requirements and the two doors}
+
+Occupations differ sharply in how they recruit early-career workers (Figures~\ref{fig:occbiz} and~\ref{fig:occeng}). Architecture and engineering occupations, such as materials, mechanical and industrial engineering, post explicit new-grad and entry-level listings at similar rates, consistent with occupations that require a degree and recruit through graduate pipelines. In computer occupations such as programmers, database administrators and web developers, entry-level and junior titles outnumber explicit new-grad titles by roughly an order of magnitude. In business and in sales and office occupations, cashiers and similar roles are associated almost entirely with generic entry-level postings, while general and operations managers, many of them store managers, recruit through both. Many jobs in the generic entry-level set nonetheless still require a degree: among entry-level and junior listings that state an education requirement, about 28 percent named a bachelor's or master's degree in 2024 to 2026.
+
+\begin{figure}[htbp]
+\centering
+\figtall{fig08.png}
+\caption{Explicit new-grad (strict) and entry-level and junior listings per 1,000 postings by occupation: business and financial operations (a) and management, science, education, arts, sales and office (b). Color is the GPT-4 exposure score. Log scale. \source}
+\label{fig:occbiz}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\figtall{fig09.png}
+\caption{Explicit new-grad (strict) and entry-level and junior listings per 1,000 postings by occupation: architecture and engineering (a) and computer and mathematical (b). Color is the GPT-4 exposure score. Log scale. \source}
+\label{fig:occeng}
+\end{figure}
+
+% =====================================================================
+\section{The bifurcation of early-career employment}
+\label{sec:bifurcation}
+
+\subsection{Postings}
+
+Indexing postings to November 2022, the month of ChatGPT's release, reveals a split between the two doors into the labor market (Figure~\ref{fig:quintiles}). Explicit new-grad postings in the more exposed occupations fell from their 2023 highs, but the most exposed quintile has since recovered to its November 2022 level (panel a). Entry-level and junior titles have fared far worse (panel b): in the most exposed quintile they fell to roughly half their November 2022 level, though the second-least-exposed quintile fell just as far, while the middle quintiles sit around 75 to 90. The divergence is not a healthcare artifact: excluding healthcare occupations, which make up most explicit new-grad listings, trailing-12-month explicit new-grad (strict) listings among occupation-matched postings stood at 97 percent of their November 2022 level in September 2026, against 70 percent for entry-level and junior titles, and in the more exposed occupation groups (GPT-4 score of 0.50 or more) at 95 against 64 percent.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig10.png}
+\caption{Trailing-12-month listings by GPT-4 exposure quintile, November 2022 $=100$: explicit new-grad (strict) (a) and entry-level and junior titles (b). In panel (a) no occupation group falls in the third quintile. The dotted line marks November 2022. \source}
+\label{fig:quintiles}
+\end{figure}
+
+The split is starkest in computer and math (Figure~\ref{fig:cmjunior}). Entry-level and junior titles in the field peaked in early 2022, fell to about a quarter of that peak by early 2025, and have only partially recovered, while junior titles in all other occupations fell by much less. Computer occupations as a whole, by contrast, posted at 1.37 times their long-run average in September 2026 relative to all jobs (Figure~\ref{fig:relvol}). Employers in the field are still hiring; they are hiring less at the bottom.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig11.png}
+\caption{Entry-level and junior titles, monthly index (2022 average $=100$), computer and math versus all other occupations. Dotted lines mark (1) March 2022, the start of the hiking cycle; (2) November 2022, the launch of ChatGPT; and (3) March 2023, the release of GPT-4. \source}
+\label{fig:cmjunior}
+\end{figure}
+
+Taken together, postings suggest a healthy point of entry for new graduates who come through explicit recruiting pipelines, while young people in non-graduate roles, or those seeking a job slightly after college, face a narrower door. While the data is limited to what is posted, the relative lack of postings for those seeking employment a few years after college, whether they are changing jobs, fields, or industries, or simply not coming through as a new grad, tracks with recent outcome data for recent graduates \citep{nyfed2026}.
+
+\subsection{Pay}
+
+Real posted pay for explicit-graduate listings rose to \$84k in 2023 and has fallen slightly since, to \$79k in 2026, while real posted pay for trainee listings excluding CVS has been roughly flat since 2021 at about \$55k (Table~\ref{tab:pay}, Figure~\ref{fig:paycat1}). When mobility is limited, the ability to demand a higher wage diminishes as well, and pay for generic entry-level and junior titles has been flat at roughly \$40k to \$42k throughout. Technological progress, as \citet{delligatti2012} argue, can also limit mobility, hurting workers' ability to demand higher wages.
+
+\begin{table}[htbp]
+\centering
+\caption{Median posted pay, explicit-graduate and trainee listings}
+\label{tab:pay}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Cat 1} & \multicolumn{2}{c}{Cat 2 ex-CVS} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Year & Median & Coverage & Median & Coverage \\
+\midrule
+2021 & \$60,320 [\$73,960] & 6.3\% & \$45,000 [\$55,175] & 16.7\% \\
+2022 & \$71,354 [\$81,007] & 8.6\% & \$49,920 [\$56,673] & 21.3\% \\
+2023 & \$76,903 [\$83,854] & 15.7\% & \$50,500 [\$55,065] & 31.3\% \\
+2024 & \$74,620 [\$79,034] & 26.4\% & \$52,125 [\$55,208] & 42.7\% \\
+2025 & \$79,000 [\$81,527] & 29.9\% & \$52,781 [\$54,469] & 51.0\% \\
+2026 Jan--Sep & \$79,465 & 37.4\% & \$54,558 & 50.4\% \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{\linewidth}\footnotesize
+Notes: Nominal; 2026 dollars in brackets. Coverage is the share of postings stating pay. Salary-stating postings only. \source
+\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\fig{fig12.png}
+\caption{Median posted salary, explicit-graduate (Cat 1) listings, thousands of 2026 dollars. The shaded band is the middle 50 percent of listings. *2026 is January to September. \source}
+\label{fig:paycat1}
+\end{figure}
+
+The premium for exposed fields has narrowed (Figure~\ref{fig:payexposure}). High-exposure new-grad pay fell sharply between 2021 and 2022, before ChatGPT, and has been roughly flat since; by 2026, high-exposure new-grad listings posted a median of about \$86k against \$85k in low-exposure fields. Among other early-career listings, low-exposure pay rose from about \$53k in 2021 to \$67k in 2026, close to the \$71k posted in high-exposure fields. Those on low-exposure paths, primarily nursing, have caught up with peers in roles traditionally thought of as engineering and white-collar analyst work. Workers in physical trades may also be benefiting from the AI infrastructure buildout, with potential for apprenticeships and other vocational listings mentioned in the data set. These relatively low-exposure jobs are likely seeing a boost from the AI buildout that is likely harming members of the peer cohort.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig13.pdf}
+\caption{Median posted pay, 2026 dollars, 2019 to 2026. (a) All fields together, by listing type. (b) Explicit new-grad (strict) and other early-career listings in high-exposure (GPT-4 score of 0.50 or more) and low-exposure (below 0.40) occupation groups. (c) High-minus-low pay gap. (d) Year-by-year slope of log pay on exposure across occupation groups, per $+0.1$ exposure, 2022 $=0$, with 95 percent confidence intervals. Open markers are years in which fewer than 10 percent of listings state pay. *2026 is January to September. \source{} Exposure scores from \citet{eloundou2023}.}
+\label{fig:payexposure}
+\end{figure}
+
+% =====================================================================
+\section{AI and the changing returns to human capital}
+\label{sec:ai}
+
+\subsection{Exposure and postings}
+
+Across occupations, higher GPT-4 exposure is associated with more explicit new-grad and entry-level listings per posting, but much of this association reflects which occupations are degree-intensive white-collar jobs (Figure~\ref{fig:coef}). Controlling for log median pay reduces the coefficient of explicit new-grad listings on GPT-4 exposure from about 28 to 16 percent per $+0.1$ exposure, and once occupation-group effects are added, the confidence intervals for both language-model exposure measures include zero. Exposure measured by routine-automation probability \citep{frey2017} behaves differently from language-model exposure \citep{eloundou2023}: software developers, for example, score low on the former and high on the latter (Figure~\ref{fig:bubbles}).
+
+\begin{figure}[htbp]
+\centering
+\fig{fig14.png}
+\caption{Percent change in listings per $+0.1$ exposure, by exposure measure and specification: explicit new-grad listings (a) and entry-level-title listings (b). Bars are 95 percent confidence intervals. \source{} Exposure measures from \citet{eloundou2023} and \citet{frey2017}.}
+\label{fig:coef}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fig{fig15.png}
+\caption{Automation exposure of new-grad-tier occupations, September 2026. Each bubble is an occupation, sized by postings. The vertical axis is GPT exposure \citep{eloundou2023}; the horizontal axis is routine-automation probability \citep{frey2017}. \source}
+\label{fig:bubbles}
+\end{figure}
+
+Outside computer occupations, postings show no clear gradient by AI exposure: relative to their long-run average and to all jobs, postings in September 2026 were 0.88 for the least exposed occupations and 1.08 for the most exposed, against 1.37 for computer occupations (Figure~\ref{fig:relvol}).
+
+\begin{figure}[htbp]
+\centering
+\fig{fig16.png}
+\caption{Postings in September 2026 relative to their long-run average, divided by the same ratio for all jobs, across 448 occupations grouped into five groups by GPT-4 exposure score \citep{eloundou2023}, with computer occupations shown separately. \source}
+\label{fig:relvol}
+\end{figure}
+
+The timing matters as well (Figure~\ref{fig:timing}). The relative position of high-exposure early-career listings declined steadily from 2018 to 2022, before ChatGPT; since November 2022 the high-minus-low gap and the slope on exposure have not continued that decline. The divergence in Section~\ref{sec:bifurcation} is therefore partly the continuation of a pre-existing trend, and the timing alone cannot separate generative AI from the end of the 2021--22 hiring boom, rising interest rates or remote work \citep{emanuel2026}. Downturns can themselves speed up the adoption of labor-saving technology \citep{hershbein2018}.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig17.png}
+\caption{Early-career listings in high- versus low-exposure occupation groups relative to November 2022 (a), and the slope of listings on exposure across groups, in points per $+0.1$ exposure (b). The dotted line marks November 2022. \source}
+\label{fig:timing}
+\end{figure}
+
+\subsection{Computer and math: a harbinger?}
+
+Perhaps the best way to understand what is to come is to look at posted salaries in computer and math, the field most likely to adopt AI (Figure~\ref{fig:cmpay}). In 2021, the median for strict new-grad listings and the overall median were nearly the same, at about \$130k and \$129k. After ChatGPT's release at the end of 2022, the two diverged in 2024, with new-grad listings reaching a median of \$122k in 2025 against \$101k. Over the same period, the overall median fell about 30 percent, from \$129k in 2021 to \$90k in 2026, and the middle 50 percent of listings widened in 2024 and 2025, mostly because its lower end fell.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig18.png}
+\caption{Posted salary, computer and math, 2026 dollars. The solid line is the median of all graduate and early-career (explicit and trainee) listings, the dashed line the median of strict explicit new-grad listings, and the band the middle 50 percent of all graduate and early-career listings. *2026 is January to September. \source}
+\label{fig:cmpay}
+\end{figure}
+
+One reading is that firms competing for AI talent were willing to pay top dollar for highly selected graduates able to implement AI at scale, while those outside the pipeline, or looking to move, faced far dimmer prospects. New-grad pay then fell to \$110k in 2026 as agentic coding tools spread across enterprises; as 2026 rolled along, the beginning of the latest hiring cycle for new grads was also the era of ``tokenmaxxing,'' in which corporate executives promoted increasing AI expenditure.
+
+Strict new-grad pay in computer and math remains well above that for all explicit new-grad listings (Figure~\ref{fig:cmstrict}).
+
+\begin{figure}[htbp]
+\centering
+\fig{fig19.png}
+\caption{Posted salary of strict explicit new-grad listings in computer and math (with 25th to 75th percentile band) against the median for all explicit new-grad listings, 2026 dollars. *2026 is January to September. \source}
+\label{fig:cmstrict}
+\end{figure}
+
+Within technology and finance, pay has moved differently by role (Figure~\ref{fig:roles}). Software engineering pay fell from \$133k in 2021 to \$109k in 2026, and investment banking from \$125k in 2023 to \$110k in 2026. Roles built around human coordination have fared comparatively better: product rose from \$44k in 2021 to \$65k in 2026 and IT from \$67k in 2023 to \$76k, while support fell from \$55k to \$47k. NB, the number of consulting listings was smaller, and thus the data are skewed. Of note, McKinsey \& Company and Boston Consulting Group have recently increased starting salaries for their new US hires for the first time since 2022: pay for first-year recruits without an MBA will rise to \$120,000 starting in 2027, and those with an MBA will be paid \$200,000 \citep{booth2026}. This pattern is consistent with roles requiring human connection being less exposed to real wage declines.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig20.png}
+\caption{Median posted pay of graduate and early-career (explicit and trainee) listings by role: technology roles (a), finance roles (b) and pooled 2021 to 2026 with interquartile ranges (c). *2026 is January to September. \source}
+\label{fig:roles}
+\end{figure}
+
+\subsection{Posted pay as willingness to pay}
+
+Posted salaries fundamentally record what employers say they are willing to pay. If posted pay falls over time, one interpretation is that employers can pay less because the work is less valuable to them. Two features of the data complicate this. Pay disclosure rose sharply over the period, so falling posted pay can reflect a change in which employers post pay \citep{batra2023}; and in concentrated labor markets posted wages are lower for reasons unrelated to productivity \citep{azar2022}. Falling posted pay is consistent with lower value, but it is also consistent with greater employer bargaining power when workers have few alternatives.
+
+\subsection{What employers ask for}
+
+Employers' stated demands point the same way. In 578 new-grad posting descriptions from August and September 2026, teamwork appears in 38.6 percent and leadership in 26.8 percent, against 13.7 percent for Microsoft Excel, the most-named tool; programming languages such as Python and C++ appear in under 3 percent, and no AI-related skill appears in the top 30 (Figure~\ref{fig:skills}). This is consistent with research on the rising value of social and foundational skills \citep{deming2017,hosseinioun2025}.
+
+\begin{figure}[htbp]
+\centering
+\fig{fig21.png}
+\caption{Share of 578 new-grad posting descriptions (August to September 2026) that mention each skill. A description can mention several skills; the 30 most-named are shown. \source}
+\label{fig:skills}
+\end{figure}
+
+% =====================================================================
+\section{Conclusion and discussion}
+
+The new grad labor market, despite the headlines, is neither fully collapsing nor as healthy as the data might suggest. In aggregate, entry-level postings have tracked the market, falling from a peak in 2022 to levels that remain near pre-pandemic levels. Beneath the surface, however, the composition has shifted toward healthcare positions and away from trainee and computer positions. From that, early-career hiring has bifurcated, with clear cycles and pipelines for new grad recruiting, while generic entry-level and junior hiring has fallen notably in the computer professions, the ones most poised to be automated by AI. For entry-level workers, the implication from the data is that the first job matters more than ever. In a low-hire, low-fire environment, staying in a good position offers the most benefits. Indeed, the increase in explicit new grad hiring positions suggests that employers are looking for specific types of new grad labor. The rise of internships is likely exacerbating this trend. With more and more students receiving internships and the cycle moving earlier and earlier, the junior-year internship is no longer an optional extracurricular summer opportunity but a highly significant pipeline that determines future employment success for potentially decades.
+
+The structured graduate pipeline, despite headwinds, remains and still pays a premium, but that seems to be time limited, and the general entry door that once served those who missed it has narrowed. For employers, the decline of junior hiring raises the question of where the next generation of high-talent workers will come from.
+
+Employers seem to be bought into developing and keeping talent homegrown through programs, seldom looking beyond graduate pipelines. For those seeking alternative education, facing layoffs, or changing degree, role, and geography, finding a new role is challenging. The question of whether generative AI is the cause of the strife in the labor market remains open. Much of the decline predates ChatGPT, and the timing too is hard to separate from larger macroeconomic events, such as the end of the 2021--22 hiring boom and the rise in interest rates that began in March 2022.
+
+What generative AI does, perhaps, is give cover to firms to limit headcount with an in-vogue permission structure; in this view, automation is secondary to addressing pre-existing overhiring. While one cannot say conclusively that this is what is happening, more research and data are likely needed to better understand and validate this.
+
+And yet it is notable that much of the value of entry-level work is that it expects little prior ability or knowledge, and it is for that reason the easiest to automate.
+
+Data that followed individuals across jobs would perhaps be a better indication of mobility in the market, as well as a better test of whether missing the first door has lasting costs.
+
+It seems, then, that there is indeed much ado about something. Overall, jobs are comparatively healthy, and yet the underemployment rate, the importance of first jobs, and the divergence between explicit new-grad and generic entry-level hiring point to a labor market that is markedly different and disadvantageous to entry-level workers.
+
+% =====================================================================
+\clearpage
+\singlespacing
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Abel and Deitz(2016)]{abel2016}
+Abel, Jaison R., and Richard Deitz. 2016. ``Underemployment in the Early Careers of College Graduates Following the Great Recession.'' Staff Report 749, Federal Reserve Bank of New York. First version December 2015; revised September 2016.
+
+\bibitem[Acemoglu et~al.(2022)]{acemoglu2022}
+Acemoglu, Daron, David Autor, Jonathon Hazell, and Pascual Restrepo. 2022. ``Artificial Intelligence and Jobs: Evidence from Online Vacancies.'' \textit{Journal of Labor Economics} 40 (S1): S293--S340.
+
+\bibitem[Acemoglu and Autor(2011)]{acemoglu2011}
+Acemoglu, Daron, and David Autor. 2011. ``Skills, Tasks and Technologies: Implications for Employment and Earnings.'' In \textit{Handbook of Labor Economics}, vol.~4B, edited by Orley Ashenfelter and David Card, 1043--1171. Amsterdam: Elsevier.
+
+\bibitem[Altman(2021)]{altman2021}
+Altman, Sam. 2021. ``Moore's Law for Everything.'' March 16, 2021. \url{https://moores.samaltman.com}.
+
+\bibitem[Autor, Levy, and Murnane(2003)]{autor2003}
+Autor, David H., Frank Levy, and Richard J. Murnane. 2003. ``The Skill Content of Recent Technological Change: An Empirical Exploration.'' \textit{Quarterly Journal of Economics} 118 (4): 1279--1333.
+
+\bibitem[Azar, Marinescu, and Steinbaum(2022)]{azar2022}
+Azar, Jos\'e, Ioana Marinescu, and Marshall Steinbaum. 2022. ``Labor Market Concentration.'' \textit{Journal of Human Resources} 57 (S): S167--S199.
+
+\bibitem[Batra, Michaud, and Mongey(2023)]{batra2023}
+Batra, Honey, Amanda Michaud, and Simon Mongey. 2023. ``Online Job Posts Contain Very Little Wage Information.'' NBER Working Paper 31984. Cambridge, MA: National Bureau of Economic Research.
+
+\bibitem[Booth and Boyle(2026)]{booth2026}
+Booth, James, and Matthew Boyle. 2026. ``McKinsey, BCG Boost Starting Salaries for New Hires in US.'' \textit{Bloomberg}, October 27, 2026. \url{https://www.bloomberg.com/news/articles/2026-10-27/mckinsey-bcg-boost-starting-salaries-for-new-hires-in-us}.
+
+\bibitem[Brynjolfsson, Chandar, and Chen(2025)]{brynjolfsson2025canaries}
+Brynjolfsson, Erik, Bharat Chandar, and Ruyu Chen. 2025. ``Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence.'' Working paper, Stanford Digital Economy Lab. First version August 2025; revised November 2025.
+
+\bibitem[Brynjolfsson, Li, and Raymond(2025)]{brynjolfsson2025work}
+Brynjolfsson, Erik, Danielle Li, and Lindsey Raymond. 2025. ``Generative AI at Work.'' \textit{Quarterly Journal of Economics} 140 (2): 889--942.
+
+\bibitem[{Burning Glass Institute and Strada Institute for the Future of Work}(2024)]{bgi2024}
+Burning Glass Institute and Strada Institute for the Future of Work. 2024. ``Talent Disrupted: College Graduates, Underemployment, and the Way Forward.'' Boston: Burning Glass Institute.
+
+\bibitem[{Caixin Global}(2023)]{caixin2023}
+Caixin Global. 2023. ``Did China's Youth Jobless Rate Really Hit 46.5\%?'' August 11.
+
+\bibitem[{Congressional Research Service}(2025)]{crs2025}
+Congressional Research Service. 2025. ``\,`Ghost' Job Postings.'' In Focus IF12977, April 25, 2025. \url{https://www.congress.gov/crs-product/IF12977}.
+
+\bibitem[Delli Gatti et~al.(2012)]{delligatti2012}
+Delli Gatti, Domenico, Mauro Gallegati, Bruce C. Greenwald, Alberto Russo, and Joseph E. Stiglitz. 2012. ``Mobility Constraints, Productivity Trends, and Extended Crises.'' \textit{Journal of Economic Behavior and Organization} 83 (3): 375--393.
+
+\bibitem[Deming and Kahn(2018)]{deming2018}
+Deming, David, and Lisa B. Kahn. 2018. ``Skill Requirements across Firms and Labor Markets: Evidence from Job Postings for Professionals.'' \textit{Journal of Labor Economics} 36 (S1): S337--S369.
+
+\bibitem[Deming(2017)]{deming2017}
+Deming, David J. 2017. ``The Growing Importance of Social Skills in the Labor Market.'' \textit{Quarterly Journal of Economics} 132 (4): 1593--1640.
+
+
+\bibitem[Eloundou et~al.(2023)]{eloundou2023}
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock. 2023. ``GPTs Are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models.'' arXiv preprint 2303.10130.
+
+\bibitem[Emanuel, Harrington, and Pallais(2026)]{emanuel2026}
+Emanuel, Natalia, Emma Harrington, and Amanda Pallais. 2026. ``Remote Work Leaves Younger Workers Sidelined.'' \textit{Liberty Street Economics}, Federal Reserve Bank of New York, June 1.
+
+\bibitem[{Federal Reserve Bank of New York}(2026)]{nyfed2026}
+Federal Reserve Bank of New York. 2026. ``The Labor Market for Recent College Graduates.'' Data for 2026:Q3. Accessed November 2026.
+
+\bibitem[Eurostat(2026)]{eurostat2026}
+Eurostat. 2026. ``Share of Young Adults Aged 18--34 Living with Their Parents by Age and Sex'' [ilc\_lvps08], ages 25--34, 2019--2025. Updated October 2026. \url{https://doi.org/10.2908/ILC_LVPS08}.
+
+\bibitem[Felten, Raj, and Seamans(2021)]{felten2021}
+Felten, Edward, Manav Raj, and Robert Seamans. 2021. ``Occupational, Industry, and Geographic Exposure to Artificial Intelligence: A Novel Dataset and Its Potential Uses.'' \textit{Strategic Management Journal} 42 (12): 2195--2217.
+
+\bibitem[Frey and Osborne(2017)]{frey2017}
+Frey, Carl Benedikt, and Michael A. Osborne. 2017. ``The Future of Employment: How Susceptible Are Jobs to Computerisation?'' \textit{Technological Forecasting and Social Change} 114: 254--280.
+
+\bibitem[Fuller and Raman(2017)]{fuller2017}
+Fuller, Joseph B., and Manjari Raman. 2017. ``Dismissed by Degrees: How Degree Inflation Is Undermining U.S. Competitiveness and Hurting America's Middle Class.'' Accenture, Grads of Life, and Harvard Business School.
+
+\bibitem[Gimbel et~al.(2025)]{gimbel2025}
+Gimbel, Martha, Molly Kinder, Joshua Kendall, and Maddie Lee. 2025. ``Evaluating the Impact of AI on the Labor Market: Current State of Affairs.'' The Budget Lab at Yale, October 1.
+
+\bibitem[Hershbein and Kahn(2018)]{hershbein2018}
+Hershbein, Brad, and Lisa B. Kahn. 2018. ``Do Recessions Accelerate Routine-Biased Technological Change? Evidence from Vacancy Postings.'' \textit{American Economic Review} 108 (7): 1737--1772.
+
+\bibitem[Hobijn and \c{S}ahin(2021)]{hobijn2021}
+Hobijn, Bart, and Ay\c{s}eg\"ul \c{S}ahin. 2021. ``Maximum Employment and the Participation Cycle.'' NBER Working Paper 29222. Cambridge, MA: National Bureau of Economic Research.
+
+\bibitem[Hulatt(2026)]{hulatt2026}
+Hulatt, Jack. 2026. ``2026 Hiring Trends Report: AI, Ghost Jobs, and the New Rules of Getting Hired.'' Resume Genius, July 30, 2026. \url{https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026}.
+
+\bibitem[Hosseini Maasoum and Lichtinger(2025)]{hosseini2025}
+Hosseini Maasoum, Seyed M., and Guy Lichtinger. 2025. ``Generative AI as Seniority-Biased Technological Change: Evidence from U.S. R\'esum\'e and Job Posting Data.'' Working paper, Harvard University.
+
+\bibitem[Hosseinioun et~al.(2025)]{hosseinioun2025}
+Hosseinioun, Moh, Frank Neffke, Letian Zhang, and Hyejin Youn. 2025. ``Skill Dependencies Uncover Nested Human Capital.'' \textit{Nature Human Behaviour} 9: 673--687.
+
+\bibitem[Humlum and Vestergaard(2025)]{humlum2025}
+Humlum, Anders, and Emilie Vestergaard. 2025. ``Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI.'' NBER Working Paper 33777. Cambridge, MA: National Bureau of Economic Research.
+
+\bibitem[{International Labour Organization}(2026)]{ilo2026}
+International Labour Organization. 2026. \textit{Global Employment Trends for Youth 2026: Back to the Future}. Geneva: International Labour Office.
+
+\bibitem[Kahn(2010)]{kahn2010}
+Kahn, Lisa B. 2010. ``The Long-Term Labor Market Consequences of Graduating from College in a Bad Economy.'' \textit{Labour Economics} 17 (2): 303--316.
+
+\bibitem[LinkUp(2025)]{linkup2025}
+LinkUp. 2025. ``Job Records.'' Dataset. Dewey Data. \url{https://doi.org/10.82551/V091-HN53}.
+
+\bibitem[Macaluso and O'Trakoun(2026)]{macaluso2026}
+Macaluso, Claudia, and John O'Trakoun. 2026. ``Visualizing the Low-Hire, Low-Fire Labor Market.'' \textit{Macro Minute}, Federal Reserve Bank of Richmond, September 22.
+
+\bibitem[Modestino, Shoag, and Ballance(2020)]{modestino2020}
+Modestino, Alicia Sasser, Daniel Shoag, and Joshua Ballance. 2020. ``Upskilling: Do Employers Demand Greater Skill When Workers Are Plentiful?'' \textit{Review of Economics and Statistics} 102 (4): 793--805.
+
+\bibitem[{National Center for Education Statistics}(2026)]{ipeds}
+National Center for Education Statistics. 2026. Integrated Postsecondary Education Data System (IPEDS), Completions Survey. Washington, DC: US Department of Education.
+
+\bibitem[Noy and Zhang(2023)]{noy2023}
+Noy, Shakked, and Whitney Zhang. 2023. ``Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence.'' \textit{Science} 381 (6654): 187--192.
+
+\bibitem[Oreopoulos, von Wachter, and Heisz(2012)]{oreopoulos2012}
+Oreopoulos, Philip, Till von Wachter, and Andrew Heisz. 2012. ``The Short- and Long-Term Career Effects of Graduating in a Recession.'' \textit{American Economic Journal: Applied Economics} 4 (1): 1--29.
+
+\bibitem[Schwandt and von Wachter(2019)]{schwandt2019}
+Schwandt, Hannes, and Till von Wachter. 2019. ``Unlucky Cohorts: Estimating the Long-Term Effects of Entering the Labor Market in a Recession in Large Cross-Sectional Data Sets.'' \textit{Journal of Labor Economics} 37 (S1): S161--S198.
+
+\bibitem[Shandra(2022)]{shandra2022}
+Shandra, Carrie L. 2022. ``Internship Participation in the United States by Student and School Characteristics, 1994 to 2017.'' \textit{Socius} 8.
+
+\bibitem[{U.S. Bureau of Labor Statistics}(2026)]{bls2026}
+U.S. Bureau of Labor Statistics. 2026. ``Unemployment Rate -- 16--24 Yrs.'' [LNS14024887], seasonally adjusted. Retrieved from FRED, Federal Reserve Bank of St.\ Louis, November 2026.\newline\url{https://fred.stlouisfed.org/series/LNS14024887}.
+
+\bibitem[{U.S. Census Bureau}(2025)]{census2025}
+U.S. Census Bureau. 2025. ``Census Bureau Releases New Educational Attainment Data.'' Press release, September 3.
+
+\bibitem[{U.S. Census Bureau}(2026)]{censusad1}
+U.S. Census Bureau. 2026. ``Table AD-1. Young Adults, 18--34 Years Old, Living at Home, by Sex: 1960 to Present.'' Current Population Survey, Annual Social and Economic Supplement. \url{https://www.census.gov/data/tables/time-series/demo/families/adults.html}.
+
+\bibitem[VandeHei and Allen(2025)]{vandehei2025}
+VandeHei, Jim, and Mike Allen. 2025. ``Behind the Curtain: A White-Collar Bloodbath.'' \textit{Axios}, May 28, 2025. \url{https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic}.
+
+\end{thebibliography}
+
+\end{document}
